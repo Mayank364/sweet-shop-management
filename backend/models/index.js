@@ -1,12 +1,6 @@
 const User = require('./User');
 const Sweet = require('./Sweet');
-const { sequelize } = require('../config/database');
-
-const db = {
-  sequelize,
-  User,
-  Sweet
-};
+const { sequelize, testConnection } = require('../config/database');
 
 const syncDatabase = async () => {
   try {
@@ -17,4 +11,10 @@ const syncDatabase = async () => {
   }
 };
 
-module.exports = { ...db, syncDatabase };
+module.exports = { 
+  sequelize, 
+  User, 
+  Sweet, 
+  testConnection, 
+  syncDatabase 
+};
